@@ -1,0 +1,11 @@
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). -#}
+{%- macro list(nodes) -%}
+<ul>{% for node in nodes %}<li><a href="#{{ node.slug | urlencode }}">{{ node.text | safe }}</a>{% if node.children | length %}{{ list(node.children) }}{% endif %}</li>{% endfor %}</ul>
+{%- endmacro -%}
+{%- set tree = content | toc -%}
+{%- if tree | length -%}
+<details class="toc">
+<summary>{{ site.text.contents }}</summary>
+<nav aria-label="{{ site.text.contents }}">{{ list(tree) }}</nav>
+</details>
+{%- endif -%}

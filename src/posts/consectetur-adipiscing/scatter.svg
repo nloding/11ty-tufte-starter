@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240" role="img" aria-labelledby="title">
+  <!-- Original work for this project's style guide (MIT, see LICENSE). -->
+  <title id="title">A scatter plot of eight points rising from left to right</title>
+  <g fill="none" stroke="#111" stroke-width="1.5">
+    <path d="M30 10 V210 H290"/>
+    <path d="M40 195 L280 35" stroke-dasharray="4 4"/>
+  </g>
+  <g fill="#111">
+    <circle cx="55" cy="190" r="4"/>
+    <circle cx="80" cy="160" r="4"/>
+    <circle cx="110" cy="170" r="4"/>
+    <circle cx="140" cy="125" r="4"/>
+    <circle cx="170" cy="110" r="4"/>
+    <circle cx="200" cy="95" r="4"/>
+    <circle cx="235" cy="70" r="4"/>
+    <circle cx="265" cy="40" r="4"/>
+  </g>
+</svg>

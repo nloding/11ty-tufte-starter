@@ -1,0 +1,18 @@
+---js
+// The sitemap: the pages of the `sitemap` collection (lib/collections.js).
+// Written only when `site.url` or `SITE_URL` is set.
+const eleventyExcludeFromCollections = true;
+const eleventyComputed = {
+  permalink: (data) => (data.siteUrlFromEnv || data.site.url ? "/sitemap.xml" : false),
+};
+---
+{#- Eleventy renders a template even when its permalink is false. -#}
+{%- set origin = site.url | siteOrigin -%}
+{%- if origin -%}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.sitemap %}
+<url><loc>{{ item.url | htmlBaseUrl(origin) }}</loc></url>
+{%- endfor %}
+</urlset>
+{%- endif %}

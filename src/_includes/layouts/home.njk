@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+---
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). -#}
+{#- The home page layout. The intro, the page's own content, renders
+    as section.intro only when it is not empty. -#}
+{%- if content | trim %}
+<section class="intro">
+{{ content | trim | safe }}
+</section>
+{%- endif %}
+{%- set recentPosts = collections.posts | head(site.home.limit) %}
+<section class="recent-posts">
+<h2>{{ site.text.recentPosts }}</h2>
+<ul class="post-list">
+{%- for post in recentPosts %}
+<li class="post-item">
+<a href="{{ post.url }}" class="post-link">
+<span class="post-title">{{ post.data.title }}</span>
+<time class="post-date" datetime="{{ post.date.toISOString() }}">{{ post.date | date("short", site.locale) }}</time>
+</a>
+{%- if post.data.description %}
+<p class="post-description">{{ post.data.description }}</p>
+{%- endif %}
+</li>
+{%- endfor %}
+</ul>
+{%- if (recentPosts | length) < (collections.posts | length) %}
+<p class="more-posts"><a href="/archive/">{{ site.text.morePosts }}</a></p>
+{%- endif %}
+</section>

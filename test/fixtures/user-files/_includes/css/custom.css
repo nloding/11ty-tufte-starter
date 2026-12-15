@@ -1,0 +1,16 @@
+/* Your style overrides. This file belongs to you: theme updates do not
+   change it. It is imported last, so its rules win over the theme's rules
+   of equal specificity.
+
+   Color tokens are listed in src/_includes/css/color-schemes.css. To change
+   one, set it for the light scheme and, inside `@variant scheme-dark`, for
+   the dark scheme, for example:
+
+   :root {
+     --color-toggle: #0b5cad;
+
+     @variant scheme-dark {
+       --color-toggle: #6cb6ff;
+     }
+   }
+*/

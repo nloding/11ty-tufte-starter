@@ -1,0 +1,12 @@
+/* Entry stylesheet: the only CSS file compiled.
+   Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). */
+@import "tailwindcss" source(none);           /* preflight + utilities; no template scanning */
+@source inline("prose prose-lg max-w-none");  /* the only utilities the theme uses */
+@plugin "@tailwindcss/typography";
+@import "../../_includes/css/theme.css";      /* @theme tokens + unlayered base styles */
+@import "../../_includes/css/fonts.css";
+@import "../../_includes/css/layout.css";     /* grid, header, footer */
+@import "../../_includes/css/components.css"; /* notes, figures, quotations */
+@import "../../_includes/css/pages.css";      /* post header */
+@import "../../_includes/css/color-schemes.css"; /* color tokens */
+@import "../../_includes/css/custom.css";     /* your overrides; keep last */

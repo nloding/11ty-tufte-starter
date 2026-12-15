@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 360" width="2000" height="360" role="img" aria-labelledby="title">
+  <!-- Original work for this project's style guide (MIT, see LICENSE). -->
+  <title id="title">A timeline from 1900 to 1990 with six circles of different sizes</title>
+  <g fill="none" stroke="#111" stroke-width="2">
+    <path d="M100 180 H1900 M100 170 V190 M200 170 V190 M300 170 V190 M400 170 V190 M500 170 V190 M600 170 V190 M700 170 V190 M800 170 V190 M900 170 V190 M1000 170 V190 M1100 170 V190 M1200 170 V190 M1300 170 V190 M1400 170 V190 M1500 170 V190 M1600 170 V190 M1700 170 V190 M1800 170 V190 M1900 170 V190"/>
+  </g>
+  <g fill="#888" fill-opacity="0.6" stroke="#111" stroke-width="1.5">
+    <circle cx="250" cy="180" r="18"/>
+    <circle cx="520" cy="180" r="30"/>
+    <circle cx="800" cy="180" r="12"/>
+    <circle cx="1130" cy="180" r="40"/>
+    <circle cx="1420" cy="180" r="22"/>
+    <circle cx="1710" cy="180" r="34"/>
+  </g>
+  <g fill="#111" font-family="Georgia, serif" font-size="22" text-anchor="middle">
+    <text x="100" y="220">1900</text>
+    <text x="400" y="220">1915</text>
+    <text x="700" y="220">1930</text>
+    <text x="1000" y="220">1945</text>
+    <text x="1300" y="220">1960</text>
+    <text x="1600" y="220">1975</text>
+    <text x="1900" y="220">1990</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.categories
+  size: 1
+  alias: category
+  # Every category page is in `collections.all`, so the sitemap lists it.
+  addAllPagesToCollections: true
+permalink: "/archive/category/{{ category.slug }}/"
+# The header marks POSTS active.
+navUrl: /archive/
+eleventyComputed:
+  title: "{{ site.text.archiveTitle | safe }}"
+---
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). -#}
+<h1>{{ site.text.archiveTitle }}</h1>
+{%- set archivePosts = category.posts %}
+{%- set archiveCount = site.text.archiveCategoryCount | plural(category.count, site.locale) | format({ count: category.count, category: category.name }) %}
+{%- set currentCategory = category.slug %}
+{% include "partials/archive-body.njk" %}

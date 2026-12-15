@@ -1,0 +1,319 @@
+/* Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). */
+
+/* ============================================
+   Grid
+   ============================================ */
+
+body {
+  overflow-x: hidden;
+}
+
+/*
+ * Layout:
+ * - Full width = the page's maximum width = the header and footer width =
+ *   the text column + the sidenote column.
+ * - The container sets the full width; the header and footer fill it.
+ * - The article reserves the sidenote column with padding-right.
+ * - In wide mode there are no sidenotes, and the text spans the full width.
+ */
+
+.tufte-container {
+  margin: 0 auto;
+  padding: 0 4%;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.tufte-article {
+  /* Default: reserve the right-hand space for sidenotes. */
+  /* Gap to the footer: collapses with the last element's margin, so the
+     larger of the two wins; the footer rule cancels it with -3rem and
+     restores it with padding (see the comment on .footer-divider). */
+  margin-bottom: 3rem;
+}
+
+/* Small screens: no sidenote column */
+@media (max-width: 767px) {
+  .tufte-container {
+    padding: 0 5%;
+    font-size: 1rem;
+  }
+}
+
+/* Medium screens */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tufte-container {
+    max-width: 900px;
+    padding: 0 4%;
+  }
+
+  .tufte-article {
+    padding-right: 35%;
+  }
+
+  .tufte-container.wide .tufte-article {
+    padding-right: 0;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .tufte-container {
+    max-width: 1000px;
+    padding: 0 4%;
+  }
+
+  .tufte-article {
+    padding-right: 38%;
+  }
+
+  .tufte-container.wide .tufte-article {
+    padding-right: 0;
+  }
+}
+
+/* Wide screens: fixed width */
+@media (min-width: 1400px) {
+  .tufte-container {
+    max-width: 1100px;
+    padding: 0 50px;
+  }
+
+  .tufte-article {
+    padding-right: 400px;
+  }
+
+  .tufte-container.wide .tufte-article {
+    padding-right: 0;
+  }
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+/* The masthead -- title, tagline, nav -- reads as one block. */
+.site-header {
+  padding: 2.5rem 0 1rem;
+}
+
+.site-branding {
+  margin-bottom: 0.75rem;
+}
+
+.site-title {
+  display: inline-block;
+  margin: 0;
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--color-chrome-text);
+  text-decoration: none;
+}
+
+.site-title:hover {
+  color: var(--color-tufte-text);
+}
+
+.site-description {
+  font-family: var(--font-serif-italic);
+  margin: 0.25rem 0 0;
+  font-size: 1.35rem;
+  color: var(--color-chrome-muted);
+  font-style: italic;
+}
+
+/* The links, then the color-scheme toggle at the right end. */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+}
+
+/* Tracked capitals, each led by a small line glyph. */
+.site-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  text-decoration: none;
+  color: var(--color-chrome-text);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.site-nav a:hover {
+  color: var(--color-tufte-text);
+  border-bottom-color: var(--color-text-secondary);
+}
+
+.site-nav a.active {
+  color: var(--color-tufte-text);
+  border-bottom-color: var(--color-tufte-text);
+}
+
+/* Icon only, in the links' colors and with their hover underline. Preflight
+   resets the button's own chrome. */
+.scheme-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-chrome-text);
+  font-size: 0.85rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.scheme-toggle:hover {
+  color: var(--color-tufte-text);
+  border-bottom-color: var(--color-text-secondary);
+}
+
+.nav-icon {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  /* Nudge the glyph onto the capitals' optical centre. */
+  margin-top: -0.1em;
+}
+
+.header-divider {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+  margin: 0 0 2rem;
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    padding: 1.75rem 0 1rem;
+  }
+
+  .site-title {
+    font-size: 2rem;
+  }
+
+  .site-description {
+    font-size: 1.1rem;
+  }
+
+  .site-nav ul {
+    gap: 0.4rem 0.7rem;
+  }
+
+  .site-nav a {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+/*
+ * Margin figures and notes float into the margin column, and on a short
+ * page they can run longer than the text; the rule clears them so the
+ * footer starts below. Either way the line sits 3rem under what is above
+ * it. The rule is drawn on its bottom edge, 3rem of padding under its top.
+ * In normal flow its -3rem top margin cancels that padding against the
+ * article's 3rem bottom margin (.tufte-article), so the line lands where a
+ * plain 3rem-margin rule would. When clearance pushes it below a float,
+ * the margin no longer counts and the padding alone keeps the 3rem.
+ */
+.footer-divider {
+  clear: both;
+  height: 0;
+  border: none;
+  border-bottom: 1px solid var(--color-rule);
+  padding-top: 3rem;
+  margin: -3rem 0 0;
+}
+
+/* --glyph is the width of the icon column, --glyph-gap the space after it;
+   every row's text starts at --glyph + --glyph-gap. Rows are spaced by the
+   flex gap alone, so the rhythm is the same between any two of them. */
+.site-footer {
+  --glyph: 1.1em;
+  --glyph-gap: 0.6em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.5rem 0 2rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--color-text-tertiary);
+}
+
+.site-footer a {
+  color: var(--color-chrome-text);
+  text-decoration-color: var(--color-rule-strong);
+}
+
+.site-footer a:hover {
+  color: var(--color-tufte-text);
+}
+
+.footer-row {
+  display: grid;
+  grid-template-columns: var(--glyph) 1fr;
+  column-gap: var(--glyph-gap);
+  align-items: start;
+  margin: 0;
+}
+
+/* One line high, so the glyph centres on the row's first line. */
+.footer-glyph {
+  display: flex;
+  align-items: center;
+  width: var(--glyph);
+  height: 1.6em;
+}
+
+.footer-glyph svg {
+  width: 100%;
+  height: var(--glyph);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  /* Wrapped onto a second line, links keep the footer's row spacing. */
+  gap: 0.45rem 1.5rem;
+}
+
+/* Block-level, so the row is exactly one line high: an inline-flex link
+   sat on a line box and left the row a few pixels taller than the rest. */
+.footer-links a {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--glyph-gap);
+  text-decoration: none;
+}
+
+.footer-links a:hover .footer-label {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .site-footer {
+    padding: 1rem 0 1.5rem;
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,335 @@
+/* Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). */
+
+/* Post header */
+.post-header {
+  margin-bottom: 3rem;
+}
+
+.post-header h1 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-subtitle {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+  margin: 0.25rem 0 0;
+}
+
+.post-meta {
+  color: var(--color-text-secondary-soft);
+  margin: 0.5rem 0 0;
+}
+
+/* AI disclosure: a quiet line of its own under the date, led by a glyph. */
+.post-ai {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45em;
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+.post-ai-glyph {
+  flex: none;
+  width: 1.1em;
+  /* One line high, centred on the first line of text. */
+  height: 1.6em;
+}
+
+/* Each category opens the archive filtered to it. */
+.meta-sep {
+  margin: 0 0.45em;
+  color: var(--color-rule-strong);
+}
+
+.post-category {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-category:hover {
+  color: var(--color-tufte-text);
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+
+.post-tags {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.post-tag {
+  font-size: 0.875rem;
+  color: var(--color-text-tertiary);
+}
+
+/* Home */
+.intro,
+.recent-posts {
+  --date-column: 0px;
+  margin-bottom: 3rem;
+}
+
+.intro p,
+.recent-posts p {
+  margin-bottom: 1rem;
+}
+
+/*
+ * The list, set the way tufte-css sets a page: titles and summaries in the
+ * text column, the date apart in a narrow column of its own, whitespace --
+ * not rules -- between entries. On wider screens the date column opens on
+ * the left, and the list reaches as far into the margin-note column on the
+ * right, so titles and summaries keep the measure of body text. The intro
+ * reaches out by the same amount, so the two blocks share both edges.
+ */
+.intro,
+.post-list {
+  margin-right: calc(-1 * var(--date-column));
+}
+
+/* "Recent Posts" at tufte-css's h2 size, like the page titles (theme.css). */
+.recent-posts h2 {
+  margin-top: 2.1rem;
+  margin-bottom: 1.6rem;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: 0;
+}
+
+.post-item {
+  position: relative;
+  margin-bottom: 2.25rem;
+  padding-left: var(--date-column);
+}
+
+.post-link {
+  display: block;
+  text-decoration: none;
+}
+
+.post-title {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.2s;
+}
+
+.post-link:hover .post-title {
+  text-decoration-color: currentColor;
+}
+
+.post-date {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--color-text-tertiary);
+}
+
+.post-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary-strong);
+  margin-top: 0.4rem;
+  margin-bottom: 0;
+}
+
+/* Lines up with the post titles. */
+.more-posts {
+  margin: 0;
+  padding-left: var(--date-column);
+}
+
+.more-posts a {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--color-chrome-text);
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+
+.more-posts a:hover {
+  color: var(--color-tufte-text);
+}
+
+@media (min-width: 768px) {
+  .intro,
+  .recent-posts {
+    --date-column: 7.5rem;
+  }
+
+  /* The date moves into the left column, level with the title. */
+  .post-date {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-top: 0;
+    /* One title line high, so the date sits on the title's line. */
+    line-height: calc(1.3rem * 1.4);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  .recent-posts h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Archive */
+.archive-count {
+  color: var(--color-text-secondary-soft);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.archive-year h2 {
+  font-size: 1.3rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.archive-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.archive-list li {
+  display: flex;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  align-items: baseline;
+}
+
+.archive-list time {
+  font-size: 0.85rem;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.archive-list a {
+  color: inherit;
+}
+
+/* Holds the floated index, so a short filtered list can't let it run
+   down into the footer. */
+.archive {
+  display: flow-root;
+}
+
+/* flow-root stops this margin collapsing into .archive-count's, which
+   would otherwise double the gap above the first year. */
+.archive-year:first-of-type h2 {
+  margin-top: 0;
+}
+
+/* Category index. Phones: a wrapped run of names above the list. */
+.category-index {
+  margin: 0 0 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+.category-index-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+}
+
+/* Entries sit indented under their heading: 1em here, 1.5em on wider
+   screens. */
+.category-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  list-style: none;
+  padding: 0 0 0 1em;
+  margin: 0;
+}
+
+.category-index li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+
+.category-index a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.category-index a:hover,
+.category-index a[aria-current='page'] {
+  color: var(--color-tufte-text);
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+
+/* Lining figures: ET Book's old-style ones shrink a lone "1" or "3" to
+   the size of a superscript. */
+.category-count {
+  font-family: "ET Book Lining", var(--font-serif);
+  color: var(--color-text-tertiary);
+}
+
+/*
+ * Desktop: the index floats into the margin-note column, at the offsets
+ * of a margin note, one category per line.
+ */
+@media (min-width: 768px) {
+  .category-index {
+    float: right;
+    clear: right;
+    position: relative;
+    margin-right: -38%;
+    width: 33%;
+    margin-top: 0.4rem;
+  }
+
+  .category-index ul {
+    display: block;
+    padding-left: 1.5em;
+  }
+
+  .category-index li {
+    padding: 0.1rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .category-index {
+    margin-right: -42%;
+    width: 36%;
+  }
+}
+
+@media (min-width: 1400px) {
+  .category-index {
+    margin-right: -420px;
+    width: 380px;
+  }
+}

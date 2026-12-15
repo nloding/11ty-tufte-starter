@@ -1,0 +1,84 @@
+/* Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md).
+   URLs are relative to this file. Tailwind rebases them to the compiled
+   stylesheet, so they work under a path prefix. */
+
+/* ============================================
+   Font loading
+
+   Latin faces ship whole as WOFF2 — they are small, and EB Garamond has to
+   keep its `wght` variation axis.
+   ============================================ */
+
+/* ============================================
+   ET Book
+   - Old-style figures for body text (traditional look)
+   - Line figures available for tabular data
+   ============================================ */
+
+/* ET Book Roman - Old Style Figures (body text) */
+@font-face {
+  font-family: "ET Book";
+  src: url("../../assets/fonts/et-book/et-book-roman-old-style-figures.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ET Book Display Italic - Old Style Figures (italic) */
+@font-face {
+  font-family: "ET Book";
+  src: url("../../assets/fonts/et-book/et-book-display-italic-old-style-figures.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ET Book Semi Bold - Old Style Figures (semibold) */
+@font-face {
+  font-family: "ET Book";
+  src: url("../../assets/fonts/et-book/et-book-semi-bold-old-style-figures.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ET Book Bold - Line Figures (bold) */
+@font-face {
+  font-family: "ET Book";
+  src: url("../../assets/fonts/et-book/et-book-bold-line-figures.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ET Book Roman - Line Figures (lining figures, for tables and similar) */
+@font-face {
+  font-family: "ET Book Lining";
+  src: url("../../assets/fonts/et-book/et-book-roman-line-figures.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================
+   EB Garamond - Variable Fonts
+   - Fallback for extended Latin characters
+   ============================================ */
+
+/* EB Garamond Variable - Regular */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../assets/fonts/eb-garamond/EBGaramond-VariableFont_wght.woff2") format("woff2-variations");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* EB Garamond Variable - Italic */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../../assets/fonts/eb-garamond/EBGaramond-Italic-VariableFont_wght.woff2") format("woff2-variations");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}

@@ -1,0 +1,3 @@
+# Temporary build inputs created by the tests (helpers/build.js). Eleventy reads
+# only the root .gitignore, so it still builds them.
+/tmp-input-*/

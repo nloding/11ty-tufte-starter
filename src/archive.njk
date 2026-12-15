@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+permalink: /archive/
+eleventyComputed:
+  title: "{{ site.text.archiveTitle | safe }}"
+---
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). -#}
+<h1>{{ site.text.archiveTitle }}</h1>
+{%- set archivePosts = collections.posts %}
+{%- set archiveCount = site.text.archiveCount | plural(archivePosts | length, site.locale) | format({ count: archivePosts | length }) %}
+{%- set currentCategory = null %}
+{% include "partials/archive-body.njk" %}

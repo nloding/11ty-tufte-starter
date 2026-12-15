@@ -1,0 +1,41 @@
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). -#}
+{%- set pageDescription = description or site.description -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{#- The color-scheme toggle, the site's only client
+    JavaScript. It runs before the stylesheet loads, so a stored choice
+    (localStorage "color-scheme") is applied before the first paint. With no
+    stored choice the page follows prefers-color-scheme. A click switches to
+    the other scheme; a choice equal to the system's is removed rather than
+    stored, so the page follows the system again. The header's button is
+    `hidden` until the script shows it, so a reader without JavaScript sees no
+    control that does nothing. #}
+<script>
+{% include "js/color-scheme.js" %}</script>
+{%- if pageDescription %}
+<meta name="description" content="{{ pageDescription }}">
+{%- endif %}
+<title>{% if title and title != site.title %}{{ title }} - {% endif %}{{ site.title }}</title>
+{%- if site.favicon %}
+<link rel="icon" href="{{ site.favicon }}">
+{%- endif %}
+{%- include "partials/meta.njk" %}
+{%- if math %}
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+{%- endif %}
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="tufte-container{% if wide %} wide{% endif %}">
+{% include "partials/header.njk" %}
+<main class="tufte-article">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+</div>
+</body>
+</html>

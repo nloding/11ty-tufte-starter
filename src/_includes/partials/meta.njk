@@ -1,0 +1,53 @@
+{#- The canonical URL, the feed link, and link-preview metadata,
+    included in <head> by layouts/base.njk. Everything that needs an absolute
+    URL is omitted when neither `site.url` nor `SITE_URL` is set. The 404
+    page, which hosts serve at any path, has no canonical URL or og:url. A
+    page's `image` is relative to its URL, root-relative, or a full URL;
+    `site.image` is the default for every page, and a relative one is
+    relative to the home page. Posts are articles (layouts/post.njk sets
+    `ogType`). -#}
+{%- set origin = site.url | siteOrigin %}
+{%- set pageUrl = "" %}
+{%- set ogImage = "" %}
+{%- if origin %}
+{%- if page.url and page.url != "/404.html" %}
+{%- set pageUrl = page.url | htmlBaseUrl(origin) %}
+{%- endif %}
+{%- if image %}
+{%- set ogImage = image | htmlBaseUrl(origin, page.url) %}
+{%- elif site.image %}
+{%- set ogImage = site.image | htmlBaseUrl(origin, "/") %}
+{%- endif %}
+{%- endif %}
+{%- if pageUrl %}
+<link rel="canonical" href="{{ pageUrl }}">
+{%- endif %}
+{%- if origin %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
+{%- endif %}
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ title or site.title }}">
+{%- if pageDescription %}
+<meta property="og:description" content="{{ pageDescription }}">
+{%- endif %}
+{%- if pageUrl %}
+<meta property="og:url" content="{{ pageUrl }}">
+{%- endif %}
+<meta property="og:locale" content="{{ site.locale | replace("-", "_") }}">
+{%- if ogType == "article" %}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ date.toISOString() }}">
+{%- else %}
+<meta property="og:type" content="website">
+{%- endif %}
+{%- if ogImage %}
+{%- if image %}
+{#- Eleventy copies a co-located image only when the page links to it
+    (`html-relative`), and it reads no <meta> content. #}
+<link rel="image_src" href="{{ image }}">
+{%- endif %}
+<meta property="og:image" content="{{ ogImage }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif -%}

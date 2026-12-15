@@ -1,0 +1,32 @@
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md).
+    The active link ignores trailing slashes, so "/about" and "/about/"
+    match. -#}
+{%- from "partials/icon.njk" import icon -%}
+{#- A page with `permalink: false` (a draft in a build) is still rendered
+    but has no URL, so no link is active. A category page sets `navUrl` to
+    /archive/, so POSTS is active there. -#}
+{%- set activeUrl = navUrl or page.url -%}
+{%- set currentPath = (activeUrl | replace(r/\/+$/, "")) if activeUrl else null -%}
+<header class="site-header">
+  <div class="site-branding">
+    <a class="site-title" href="/">{{ site.title }}</a>
+    {%- if site.tagline %}
+    <p class="site-description">{{ site.tagline }}</p>
+    {%- endif %}
+  </div>
+  <nav class="site-nav">
+    <ul>
+      {%- for item in site.nav %}
+      <li>
+        <a href="{{ item.href }}"{% if (item.href | replace(r/\/+$/, "")) == currentPath %} class="active"{% endif %}>
+          {%- if item.icon %}{{ icon(item.icon, "nav-icon") }}{% endif -%}
+          {{ item.label }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+    <button type="button" class="scheme-toggle" aria-label="{{ site.text.darkMode }}" title="{{ site.text.darkMode }}" aria-pressed="false" hidden>
+      {{- icon("contrast", "nav-icon") -}}
+    </button>
+  </nav>
+</header>
+<hr class="header-divider">

@@ -1,0 +1,38 @@
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md).
+    The count line, the category index, and the posts grouped by year.
+    Expects `archivePosts` (newest first), `archiveCount` (the count line),
+    and `currentCategory` (the slug of the page's category, or null for the
+    unfiltered archive). -#}
+<p class="archive-count">{{ archiveCount }}</p>
+<div class="archive">
+{%- if collections.categories | length %}
+<nav class="category-index" aria-label="{{ site.text.categoriesTitle }}">
+<p class="category-index-title">{{ site.text.categoriesTitle }}</p>
+<ul>
+<li>
+<a href="/archive/"{% if not currentCategory %} aria-current="page"{% endif %}>{{ site.text.categoriesAll }}</a>
+<span class="category-count">{{ collections.posts | length }}</span>
+</li>
+{%- for entry in collections.categories %}
+<li>
+<a href="/archive/category/{{ entry.slug }}/"{% if entry.slug == currentCategory %} aria-current="page"{% endif %}>{{ entry.name }}</a>
+<span class="category-count">{{ entry.count }}</span>
+</li>
+{%- endfor %}
+</ul>
+</nav>
+{%- endif %}
+{%- for group in archivePosts | groupByYear %}
+<section class="archive-year">
+<h2>{{ group.year }}</h2>
+<ul class="archive-list">
+{%- for post in group.posts %}
+<li>
+<time datetime="{{ post.date.toISOString() }}">{{ post.date | date("MM/DD", site.locale) }}</time>
+<a href="{{ post.url }}">{{ post.data.title }}</a>
+</li>
+{%- endfor %}
+</ul>
+</section>
+{%- endfor %}
+</div>

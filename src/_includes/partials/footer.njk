@@ -1,0 +1,31 @@
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md).
+    An unknown `copyrightIcon` falls back to the © glyph. -#}
+{%- from "partials/icon.njk" import icon -%}
+<hr class="footer-divider">
+<footer class="site-footer">
+  {%- for line in site.footer.copyright | copyrightLines(site.title) %}
+  <p class="footer-row copyright">
+    <span class="footer-glyph">{{ icon(site.footer.copyrightIcon, "", "copyright") }}</span>
+    <span>{{ line }}</span>
+  </p>
+  {%- endfor %}
+  {%- if site.footer.links | length %}
+  <ul class="footer-links">
+    {%- for link in site.footer.links %}
+    {%- set external = link.href.startsWith("http:") or link.href.startsWith("https:") %}
+    <li>
+      <a href="{{ link.href }}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+        <span class="footer-glyph">{% if link.icon %}{{ icon(link.icon) }}{% endif %}</span>
+        <span class="footer-label">{{ link.label }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- if site.footer.credit %}
+  <p class="footer-row credit">
+    <span class="footer-glyph">{{ icon("credit") }}</span>
+    <span>Built with <a href="https://www.11ty.dev/" target="_blank" rel="noopener noreferrer">Eleventy</a>, inspired by <a href="https://edwardtufte.github.io/tufte-css/" target="_blank" rel="noopener noreferrer">Tufte CSS</a></span>
+  </p>
+  {%- endif %}
+</footer>

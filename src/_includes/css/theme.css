@@ -1,0 +1,228 @@
+/* Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). */
+
+/* Tufte theme: design tokens, base styles and prose overrides.
+ * Imported by the entry stylesheet, after `@import "tailwindcss"`. */
+
+/* Tufte Theme Configuration */
+@theme {
+  /* Colors: --color-tufte-bg and --color-tufte-text are defined with the
+     other color tokens in color-schemes.css. */
+
+  /* Font families */
+  /* Body: ET Book → EB Garamond (fallback for extended Latin) */
+  --font-serif: "ET Book", "EB Garamond", serif;
+  /* Italic: ET Book Italic → EB Garamond Italic */
+  --font-serif-italic: "ET Book", "EB Garamond", serif;
+  /* Quotes: ET Book → EB Garamond */
+  --font-serif-quote: "ET Book", "EB Garamond", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Base styles */
+html {
+  background-color: var(--color-tufte-bg);
+  color: var(--color-tufte-text);
+}
+
+body {
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Italic text uses its own font stack (ET Book Italic → EB Garamond Italic) */
+em, i, .italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+}
+
+/* CJK typography optimizations */
+:lang(zh), :lang(ja), :lang(ko) {
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* Links - Tufte style: same color, underline only */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Sidenote counter */
+main {
+  counter-reset: sidenote-counter;
+}
+
+/* Tufte-style headings */
+h1, h2, h3 {
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Page titles -- the archive's, or any page of your own whose <h1>
+   sits straight in the article (a post's sits in its .post-header) -- at
+   tufte-css's h2 size, italic. The home page's "Recent Posts" matches. */
+.tufte-article > h1 {
+  margin-top: 2.1rem;
+  margin-bottom: 1.6rem;
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+/* A subtitle, count or intro straight under the title belongs to it. */
+.tufte-article > h1:has(+ p) {
+  margin-bottom: 0.6rem;
+}
+
+/* A page's subtitle: <p class="page-subtitle"> right after its <h1>. */
+.page-subtitle {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+  margin: 0.25rem 0 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .tufte-article > h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Blockquotes - Tufte style (ET Book → EB Garamond) */
+blockquote {
+  font-family: var(--font-serif-quote);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  margin-left: 2rem;
+  padding: 0;
+  border: none;
+  font-style: italic;
+  quotes: none;
+}
+
+blockquote::before,
+blockquote::after {
+  content: none !important;
+}
+
+blockquote p::before,
+blockquote p::after {
+  content: none !important;
+}
+
+blockquote footer {
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+/* Code blocks */
+pre {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  background-color: var(--color-tufte-bg) !important;
+  border: none;
+  border-radius: 0;
+  white-space: pre;
+}
+
+pre::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Line numbers - hidden by default */
+pre code > .line {
+  display: inline-block;
+  width: 100%;
+}
+
+pre code > .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: none;
+  width: 1.5rem;
+  margin-right: 0.75rem;
+  text-align: right;
+  color: var(--color-text-tertiary);
+  font-size: 0.85em;
+}
+
+/* Show line numbers when opt-in — counter-reset is set via inline style on <code> by shiki-meta-transformer */
+
+pre[data-lineno] code > .line::before {
+  display: inline-block;
+}
+
+/* Wrapping when opt-in */
+pre[data-wrap] {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Highlighted lines */
+pre code > .line.highlighted {
+  background-color: var(--color-code-highlight);
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  display: inline-block;
+  width: calc(100% + 1rem);
+}
+
+code {
+  font-family: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.8em;
+}
+
+/* Inline code - Tufte style: minimal, no background, no backticks */
+:not(pre) > code {
+  font-weight: normal;
+  background-color: transparent;
+  padding: 0;
+  font-size: 0.75em;
+  color: var(--color-code-inline);
+}
+
+:not(pre) > code::before,
+:not(pre) > code::after {
+  content: none !important;
+}
+
+/* KaTeX - scale down to match ET Book */
+.katex {
+  font-size: 1em !important;
+}

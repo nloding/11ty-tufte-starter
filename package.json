@@ -1,0 +1,55 @@
+{
+  "name": "11ty-tufte-starter",
+  "version": "1.0.0",
+  "description": "An Eleventy starter for Tufte-style blogs, with sidenotes, margin notes, figures, code highlighting, math, and light and dark color schemes.",
+  "scripts": {
+    "build": "npm run clean && eleventy",
+    "start": "eleventy --serve",
+    "test": "node --test \"test/**/*.test.js\"",
+    "clean": "node --eval \"require('node:fs').rmSync('_site', { recursive: true, force: true })\""
+  },
+  "keywords": [
+    "eleventy",
+    "eleventy-starter",
+    "11ty",
+    "tufte",
+    "blog",
+    "sidenotes"
+  ],
+  "homepage": "https://github.com/nloding/11ty-tufte-starter#readme",
+  "bugs": {
+    "url": "https://github.com/nloding/11ty-tufte-starter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nloding/11ty-tufte-starter.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@shikijs/markdown-it": "^3.23.0",
+    "@shikijs/transformers": "^3.23.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@vscode/markdown-it-katex": "^1.1.2",
+    "katex": "^0.19.1",
+    "markdown-it-anchor": "^10.1.0",
+    "postcss": "^8.5.34",
+    "shiki": "^3.23.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "@vscode/markdown-it-katex": {
+      "katex": "$katex"
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
+  }
+}

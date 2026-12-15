@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-labelledby="title">
+  <!-- Original work for this project's style guide (MIT, see LICENSE). -->
+  <title id="title">A bar chart with six bars of increasing then decreasing height</title>
+  <g fill="none" stroke="#111" stroke-width="1.5">
+    <path d="M60 20 V280 H620"/>
+    <path d="M55 80 H60 M55 140 H60 M55 200 H60"/>
+  </g>
+  <g fill="#888">
+    <rect x="90" y="200" width="60" height="80"/>
+    <rect x="180" y="150" width="60" height="130"/>
+    <rect x="270" y="90" width="60" height="190"/>
+    <rect x="360" y="60" width="60" height="220"/>
+    <rect x="450" y="120" width="60" height="160"/>
+    <rect x="540" y="170" width="60" height="110"/>
+  </g>
+  <g fill="#111" font-family="Georgia, serif" font-size="16" text-anchor="middle">
+    <text x="120" y="304">A</text>
+    <text x="210" y="304">B</text>
+    <text x="300" y="304">C</text>
+    <text x="390" y="304">D</text>
+    <text x="480" y="304">E</text>
+    <text x="570" y="304">F</text>
+  </g>
+</svg>

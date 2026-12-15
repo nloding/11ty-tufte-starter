@@ -1,0 +1,778 @@
+/* Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). */
+
+/* ============================================
+   Sidenote
+   ============================================ */
+
+.sidenote-wrapper {
+  position: relative;
+}
+
+.sidenote-toggle {
+  display: none;
+}
+
+.sidenote-number {
+  counter-increment: sidenote-counter;
+}
+
+.sidenote-number::after {
+  content: counter(sidenote-counter);
+  font-size: 0.7em;
+  position: relative;
+  top: -0.4em;
+  vertical-align: baseline;
+}
+
+.sidenote::before {
+  content: counter(sidenote-counter) ". ";
+  font-size: 0.875rem;
+}
+
+/*
+ * Desktop: sidenotes float into right padding area
+ * Article has padding-right that reserves space for sidenotes
+ */
+@media (min-width: 768px) {
+  .sidenote-number {
+    cursor: default;
+  }
+
+  .sidenote {
+    float: right;
+    clear: right;
+    position: relative;
+    margin-right: -38%;
+    width: 33%;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sidenote {
+    margin-right: -42%;
+    width: 36%;
+  }
+}
+
+/* Wide screens: fixed values */
+@media (min-width: 1400px) {
+  .sidenote {
+    margin-right: -420px;
+    width: 380px;
+  }
+}
+
+/*
+ * Mobile: sidenotes hidden by default,
+ * shown inline when clicked
+ */
+@media (max-width: 767px) {
+  .sidenote-number {
+    cursor: pointer;
+    color: var(--color-toggle);
+  }
+
+  .sidenote-number::after {
+    text-decoration: underline;
+  }
+
+  .sidenote {
+    display: none;
+  }
+
+  .sidenote-toggle:checked + .sidenote {
+    display: block;
+    float: none;
+    clear: both;
+    width: 100%;
+    margin: 0.8rem 0;
+    padding: 0.8rem 1rem;
+    background-color: var(--color-note-bg);
+    border-left: 3px solid var(--color-rule);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary-strong);
+  }
+}
+
+/* ============================================
+   Margin note
+   ============================================ */
+
+.marginnote-wrapper {
+  position: relative;
+}
+
+.marginnote-toggle {
+  display: none;
+}
+
+.marginnote-toggle-label {
+  display: none;
+}
+
+/*
+ * Desktop: margin notes float into right padding area (no number)
+ */
+@media (min-width: 768px) {
+  .marginnote {
+    float: right;
+    clear: right;
+    position: relative;
+    margin-right: -38%;
+    width: 33%;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+}
+
+@media (min-width: 1024px) {
+  .marginnote {
+    margin-right: -42%;
+    width: 36%;
+  }
+}
+
+/* Wide screens: fixed values */
+@media (min-width: 1400px) {
+  .marginnote {
+    margin-right: -420px;
+    width: 380px;
+  }
+}
+
+/*
+ * Mobile: margin notes hidden by default,
+ * shown inline when clicked
+ */
+@media (max-width: 767px) {
+  .marginnote-toggle-label {
+    display: inline;
+    cursor: pointer;
+    color: var(--color-toggle);
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-left: 0.2em;
+    text-decoration: underline;
+  }
+
+  .marginnote {
+    display: none;
+  }
+
+  .marginnote-toggle:checked + .marginnote {
+    display: block;
+    float: none;
+    clear: both;
+    width: 100%;
+    margin: 0.8rem 0;
+    padding: 0.8rem 1rem;
+    background-color: var(--color-note-bg);
+    border-left: 3px solid var(--color-rule);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary-strong);
+  }
+}
+
+/* ============================================
+   Figure
+   ============================================ */
+
+.tufte-figure {
+  margin: 2rem 0;
+  padding: 0;
+  position: relative;
+}
+
+.tufte-figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tufte-figure .credit {
+  color: var(--color-text-tertiary);
+}
+
+.tufte-figure .credit a {
+  color: inherit;
+  text-decoration-thickness: 0.5px;
+}
+
+/* Margin caption: floats to right margin, aligns with image top */
+.tufte-figure .margin-caption {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .tufte-figure .margin-caption {
+    float: right;
+    clear: right;
+    margin-right: -38%;
+    width: 33%;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tufte-figure .margin-caption {
+    margin-right: -42%;
+    width: 36%;
+  }
+}
+
+/* Wide screens: fixed values */
+@media (min-width: 1400px) {
+  .tufte-figure .margin-caption {
+    margin-right: -420px;
+    width: 380px;
+  }
+}
+
+/* Mobile: margin caption below image */
+@media (max-width: 767px) {
+  .tufte-figure .margin-caption {
+    display: block;
+    order: 1;
+    margin-top: 0.5rem;
+  }
+
+  .tufte-figure {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tufte-figure img {
+    order: 0;
+  }
+}
+
+/* Below caption: for fullwidth figures */
+.tufte-figure .below-caption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Fullwidth figure: spans the container's content box exactly.
+   The article's content box shares its LEFT edge with the container's (only its
+   right side is padded for margin notes), so margin-left stays 0 and we just set
+   the width. The container's percentage padding resolves against the viewport,
+   not against its own max-width -- hence the vw terms. */
+.tufte-figure.fullwidth {
+  max-width: none;
+  clear: both;
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  display: block;
+}
+
+/* Clear any floats before fullwidth */
+.tufte-figure.fullwidth::before {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+@media (min-width: 768px) {
+  .tufte-figure.fullwidth {
+    width: 92vw;                        /* container 100vw, padding 4% */
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .tufte-figure.fullwidth {
+    width: calc(900px - 8vw);           /* container 900px, padding 4% of 100vw */
+  }
+}
+
+@media (min-width: 1024px) {
+  .tufte-figure.fullwidth {
+    width: calc(1000px - 8vw);          /* container 1000px, padding 4% of 100vw */
+  }
+}
+
+@media (min-width: 1400px) {
+  .tufte-figure.fullwidth {
+    width: 1000px;                      /* container 1100px - 2x50px */
+  }
+}
+
+/* Bleed figure: escapes .tufte-container entirely and spans the viewport.
+   For diagrams that need more room than the container allows.
+
+   The article's content box is NOT centred in the viewport (its right side is
+   reserved for margin notes), so the usual `50% - 50vw` trick lands off-centre.
+   Its LEFT edge does coincide with the container's content box, so we centre
+   against that instead: margin-left = (container content width - 100vw) / 2.
+   NB the container's percentage padding resolves against the viewport, not
+   against its own max-width -- hence the 54vw terms below. */
+.tufte-figure.bleed {
+  max-width: none;
+  clear: both;
+  display: block;
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  width: 100vw;
+  padding: 0 1rem;
+  margin-left: -5vw;                    /* < 768px: container 100vw, padding 5% */
+}
+
+.tufte-figure.bleed::before {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Cap the image so ultrawide screens don't blow the diagram up */
+.tufte-figure.bleed img {
+  max-width: min(100%, 1400px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tufte-figure.bleed .below-caption {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 768px) {
+  .tufte-figure.bleed {
+    padding: 0 2rem;
+    margin-left: -4vw;                  /* container 100vw, padding 4% */
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1023px) {
+  .tufte-figure.bleed {
+    margin-left: calc(450px - 54vw);    /* container 900px, padding 4% of 100vw */
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .tufte-figure.bleed {
+    margin-left: calc(500px - 54vw);    /* container 1000px, padding 4% of 100vw */
+  }
+}
+
+@media (min-width: 1400px) {
+  .tufte-figure.bleed {
+    margin-left: calc(500px - 50vw);    /* container 1100px - 2x50px => 1000px */
+  }
+}
+
+/* ============================================
+   Margin figure
+   ============================================ */
+
+.marginfigure-wrapper {
+  position: relative;
+}
+
+.marginfigure .credit {
+  color: var(--color-text-tertiary);
+}
+
+.marginfigure .credit a {
+  color: inherit;
+  text-decoration-thickness: 0.5px;
+}
+
+.marginfigure-toggle {
+  display: none;
+}
+
+.marginfigure-toggle-label {
+  display: none;
+}
+
+/* Desktop: figure floats into right padding area */
+@media (min-width: 768px) {
+  .marginfigure {
+    float: right;
+    clear: right;
+    position: relative;
+    margin-right: -38%;
+    width: 33%;
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .marginfigure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 !important;
+  }
+
+  .marginfigure .caption {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+    margin-top: 0.3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .marginfigure {
+    margin-right: -42%;
+    width: 36%;
+  }
+}
+
+/* Wide screens: fixed values */
+@media (min-width: 1400px) {
+  .marginfigure {
+    margin-right: -420px;
+    width: 380px;
+  }
+}
+
+/* Mobile: hidden by default, shown inline when clicked */
+@media (max-width: 767px) {
+  .marginfigure-toggle-label {
+    display: inline;
+    cursor: pointer;
+    color: var(--color-toggle);
+    font-size: 0.9em;
+    margin-left: 0.2em;
+  }
+
+  .marginfigure {
+    display: none;
+  }
+
+  .marginfigure-toggle:checked + .marginfigure {
+    display: block;
+    float: none;
+    clear: both;
+    width: 100%;
+    margin: 0.8rem 0;
+    padding: 0.5rem;
+    background-color: var(--color-note-bg);
+    border-radius: 4px;
+  }
+
+  .marginfigure-toggle:checked + .marginfigure img {
+    width: 100%;
+    height: auto;
+    margin: 0 !important;
+  }
+
+  .marginfigure-toggle:checked + .marginfigure .caption {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-top: 0.5rem;
+  }
+}
+
+/* ============================================
+   Full-width block
+   ============================================ */
+
+.fullwidth {
+  max-width: none;
+  clear: both;
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Clear any floats before fullwidth */
+.fullwidth::before {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.fullwidth figure {
+  margin: 0;
+}
+
+/* Not for a full-width figure (figure.tufte-figure.fullwidth), whose image
+   keeps its natural width up to max-width: 100%. */
+.fullwidth:not(.tufte-figure) img {
+  width: 100%;
+  height: auto;
+}
+
+.fullwidth figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary-soft);
+  text-align: center;
+}
+
+/* Span the container's content box exactly. The article's content box shares its
+   LEFT edge with the container's (only its right side is padded for margin notes),
+   so margin-left stays 0 and we just set the width. The container's percentage
+   padding resolves against the viewport, not its own max-width -- hence the vw. */
+@media (min-width: 768px) {
+  .fullwidth {
+    width: 92vw;                  /* container 100vw, padding 4% */
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .fullwidth {
+    width: calc(900px - 8vw);     /* container 900px, padding 4% of 100vw */
+  }
+}
+
+@media (min-width: 1024px) {
+  .fullwidth {
+    width: calc(1000px - 8vw);    /* container 1000px, padding 4% of 100vw */
+  }
+}
+
+@media (min-width: 1400px) {
+  .fullwidth {
+    width: 1000px;                /* container 1100px - 2x50px */
+  }
+}
+
+/* ============================================
+   Blockquote
+   ============================================ */
+
+/* Plain quote: indented, no decoration */
+.tufte-blockquote {
+  font-family: var(--font-serif-quote) !important;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  margin-left: 2rem;
+  padding: 0;
+  border: none;
+  quotes: none;
+}
+
+/* All quotes are italic */
+.tufte-blockquote {
+  font-style: italic;
+}
+
+.tufte-blockquote .quote-content {
+  font-style: italic;
+}
+
+.tufte-blockquote::before,
+.tufte-blockquote::after {
+  content: none !important;
+}
+
+/* The children keep their line breaks (pre-line, below), but the newlines
+   markdown-it puts between them must collapse. :where() has no specificity,
+   so explicit rules such as pre { white-space: pre } still win. */
+.tufte-blockquote .quote-content {
+  margin: 0;
+  white-space: normal;
+}
+
+:where(.tufte-blockquote .quote-content) > * {
+  white-space: pre-line;
+}
+
+.tufte-blockquote .quote-content::before,
+.tufte-blockquote .quote-content::after {
+  content: none !important;
+}
+
+.tufte-blockquote .quote-content p::before,
+.tufte-blockquote .quote-content p::after {
+  content: none !important;
+}
+
+.tufte-blockquote .quote-content p {
+  margin: 0 0 0.5rem 0;
+  white-space: pre-line;
+}
+
+.tufte-blockquote .quote-content p:last-child {
+  margin-bottom: 0;
+}
+
+.tufte-blockquote .quote-footer {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-style: normal;
+  text-align: right;
+  margin-top: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.tufte-blockquote .quote-footer::before {
+  content: "\2014\0020";
+}
+
+.tufte-blockquote .author {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.tufte-blockquote cite {
+  font-style: italic;
+}
+
+.tufte-blockquote cite a {
+  color: inherit;
+}
+
+/* Epigraph: centered, with decorative quotation marks */
+.tufte-blockquote.epigraph {
+  margin: 3rem auto;
+  margin-left: auto;
+  padding: 0 2rem;
+}
+
+.tufte-blockquote.epigraph .quote-content {
+  position: relative;
+  font-style: italic;
+  text-align: left;
+}
+
+/* Decorative quotation marks - epigraph only */
+.tufte-blockquote.epigraph .quote-content::before {
+  content: "\201C";
+  font-size: 3rem;
+  font-family: Georgia, serif;
+  color: var(--color-rule);
+  position: absolute;
+  left: -1.5rem;
+  top: -0.5rem;
+  line-height: 1;
+}
+
+.tufte-blockquote.epigraph .quote-content::after {
+  content: "\201D";
+  font-size: 3rem;
+  font-family: Georgia, serif;
+  color: var(--color-rule);
+  position: absolute;
+  right: -1.5rem;
+  bottom: -1rem;
+  line-height: 1;
+}
+
+.tufte-blockquote.epigraph .quote-footer {
+  text-align: right;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .tufte-blockquote.epigraph {
+    width: 70%;
+    max-width: 50ch;
+  }
+}
+
+/* ============================================
+   Cite
+   ============================================ */
+
+/* Every <cite> in the prose but a quote footer's, which the blockquote rules
+   style. */
+.prose cite:not(.quote-footer cite) {
+  font-family: var(--font-serif-quote);
+  font-style: italic;
+  /* font-size and line-height are inherited from the body text */
+}
+
+.prose cite:not(.quote-footer cite) a {
+  color: inherit;
+}
+
+/* ============================================
+   Table of contents
+   ============================================ */
+
+.toc {
+  margin: 2rem 0 3rem;
+  font-size: 0.9rem;
+}
+
+.toc summary {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  list-style: none;
+  display: inline-block;
+  border-bottom: 1px solid transparent;
+}
+
+/* Replace the default disclosure triangle with a Tufte-ish marker */
+.toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1rem;
+  color: var(--color-text-tertiary);
+}
+
+.toc[open] summary::before {
+  content: "−";
+}
+
+.toc summary:hover {
+  color: var(--color-tufte-text);
+  border-bottom-color: var(--color-rule);
+}
+
+.toc nav {
+  margin-top: 0.75rem;
+  padding-left: 1rem;
+}
+
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.toc ul ul {
+  padding-left: 1.25rem;
+}
+
+.toc li {
+  margin: 0.3rem 0;
+  line-height: 1.4;
+}
+
+.toc a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-rule-soft);
+}
+
+.toc a:hover {
+  color: var(--color-tufte-text);
+  border-bottom-color: var(--color-tufte-text);
+}
+
+@media (max-width: 767px) {
+  .toc {
+    font-size: 0.85rem;
+  }
+}

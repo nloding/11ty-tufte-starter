@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="480" height="120" role="img" aria-labelledby="title">
+  <!-- Original work for this project's style guide (MIT, see LICENSE). -->
+  <title id="title">Three boxes, Markdown, markdown-it, and HTML, joined by arrows</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#111"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#111" stroke-width="1.5">
+    <rect x="10" y="35" width="110" height="50"/>
+    <rect x="185" y="35" width="110" height="50"/>
+    <rect x="360" y="35" width="110" height="50"/>
+    <path d="M120 60 H181" marker-end="url(#arrow)"/>
+    <path d="M295 60 H356" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#111" font-family="Georgia, serif" font-size="16" text-anchor="middle">
+    <text x="65" y="65">Markdown</text>
+    <text x="240" y="65">markdown-it</text>
+    <text x="415" y="65">HTML</text>
+  </g>
+</svg>

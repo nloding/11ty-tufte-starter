@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+# Open Graph type (partials/meta.njk).
+ogType: article
+---
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md). -#}
+<header class="post-header">
+<h1>{{ title }}</h1>
+{% if subtitle -%}
+<p class="post-subtitle">{{ subtitle }}</p>
+{% endif -%}
+<p class="post-meta">
+<time datetime="{{ date.toISOString() }}">{{ date | date("long", site.locale) }}</time>
+{%- for name in categories %}
+<span class="meta-sep" aria-hidden="true">·</span>
+<a class="post-category" href="/archive/category/{{ name | slugify }}/">{{ name }}</a>
+{%- endfor %}
+</p>
+{% if ai -%}
+<p class="post-ai">
+<svg class="post-ai-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>
+<span>{{ ai }}</span>
+</p>
+{% endif -%}
+{% if tags | length -%}
+<div class="post-tags">
+{%- for tag in tags %}
+<span class="post-tag">#{{ tag }}</span>
+{%- endfor %}
+</div>
+{% endif -%}
+</header>
+{% if toc -%}
+{% include "partials/toc.njk" %}
+{% endif -%}
+<div class="prose prose-lg max-w-none">
+{{ content | safe }}
+</div>

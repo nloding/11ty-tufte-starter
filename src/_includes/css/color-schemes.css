@@ -1,0 +1,164 @@
+/* Every color of the theme, as custom properties for both schemes.
+
+   Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md).
+   The dark background and text are from Tufte CSS (MIT License, Copyright (c)
+   2014 Dave Liepmann; see THIRD_PARTY_NOTICES.md). */
+
+/* Background and text. */
+@theme {
+  --color-tufte-bg: #fffff8;
+  --color-tufte-text: #111;
+}
+
+:root {
+  /* Secondary text */
+  --color-text-secondary-strong: #444;
+  --color-text-secondary: #555;
+  --color-text-secondary-soft: #666;
+
+  /* Tertiary text: 5.1:1 on the background, 4.8:1 on the note background,
+     4.7:1 on a highlighted code line. */
+  --color-text-tertiary: #6e6e6e;
+
+  /* Rules, borders, and separators */
+  --color-rule-strong: #bbb;
+  --color-rule: #ccc;
+  --color-rule-soft: #ddd;
+
+  /* Chrome text: site title, nav, footer links */
+  --color-chrome-text: #41464b;
+  --color-chrome-muted: #64696e;
+
+  /* Mobile toggle accent: sidenote numbers, + and □ labels */
+  --color-toggle: #a00;
+
+  /* Inline code; also replaces github-light's keyword color. */
+  --color-code-inline: #c62d3d;
+
+  /* Note background on mobile */
+  --color-note-bg: #f8f8f5;
+
+  /* Highlighted code line */
+  --color-code-highlight: rgba(255, 220, 100, 0.3);
+}
+
+/* The light page background, behind images with a backdrop in the dark
+   scheme. */
+:root {
+  --color-backdrop: #fffff8;
+}
+
+/* Native form controls and scrollbars follow the scheme, or the
+   reader's choice from the header toggle, which sets data-theme on
+   <html>. */
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* The dark scheme applies when the reader chose it, or when they made no
+   choice and the system prefers dark. `:where()` keeps each rule's
+   specificity as written. Tailwind expands `@variant scheme-dark` into both
+   branches, so each dark rule is written once. */
+@custom-variant scheme-dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme="light"], [data-theme="light"] *)) {
+      @slot;
+    }
+  }
+}
+
+/* ============================================
+   Dark scheme
+   ============================================ */
+
+/* Background and text from Tufte CSS's dark scheme. Each
+   of the other values meets WCAG AA against the background (4.5:1
+   for text, 3:1 for rules and the toggles) and keeps its light
+   counterpart's place in the ramp. */
+:root {
+  @variant scheme-dark {
+    --color-tufte-bg: #151515;
+    --color-tufte-text: #ddd;
+
+    --color-text-secondary-strong: #c6c6c6;
+    --color-text-secondary: #bababa;
+    --color-text-secondary-soft: #afafaf;
+
+    --color-text-tertiary: #9c9c9c;
+
+    --color-rule-strong: #828282;
+    --color-rule: #6e6e6e;
+    --color-rule-soft: #666;
+
+    --color-chrome-text: #c3c8cd;
+    --color-chrome-muted: #a2a7ac;
+
+    --color-toggle: #ff7b72;
+
+    /* github-dark's keyword color, as #c62d3d replaces github-light's. */
+    --color-code-inline: #f97583;
+
+    --color-note-bg: #1e1e1e;
+
+    --color-code-highlight: rgba(255, 220, 100, 0.12);
+  }
+}
+
+/* The typography plugin's colors for post and page bodies. In
+   the dark scheme they map to the tokens above. */
+.prose {
+  @variant scheme-dark {
+    --tw-prose-body: var(--color-tufte-text);
+    --tw-prose-headings: var(--color-tufte-text);
+    --tw-prose-lead: var(--color-text-secondary);
+    --tw-prose-links: var(--color-tufte-text);
+    --tw-prose-bold: var(--color-tufte-text);
+    --tw-prose-counters: var(--color-text-tertiary);
+    --tw-prose-bullets: var(--color-rule);
+    --tw-prose-hr: var(--color-rule);
+    --tw-prose-quotes: var(--color-tufte-text);
+    --tw-prose-quote-borders: var(--color-rule);
+    --tw-prose-captions: var(--color-text-secondary);
+    --tw-prose-kbd: var(--color-tufte-text);
+    --tw-prose-kbd-shadows: var(--color-rule);
+    --tw-prose-code: var(--color-tufte-text);
+    --tw-prose-pre-code: var(--color-tufte-text);
+    --tw-prose-pre-bg: var(--color-tufte-bg);
+    --tw-prose-th-borders: var(--color-rule);
+    --tw-prose-td-borders: var(--color-rule-soft);
+  }
+}
+
+/* Code blocks take github-dark's colors from Shiki's --shiki-dark*
+   variables (lib/shiki.js). Not the background: pre keeps the page
+   background (theme.css), and highlighted lines keep theirs. */
+.shiki,
+.shiki span {
+  @variant scheme-dark {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+/* figure and marginfigure with backdrop=true: transparent
+   images with dark strokes sit on the light page background. */
+.has-backdrop img {
+  @variant scheme-dark {
+    background-color: var(--color-backdrop);
+    padding: 0.5rem;
+  }
+}

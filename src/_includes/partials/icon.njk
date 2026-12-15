@@ -1,0 +1,40 @@
+{#- Adapted from tufte-like-astro-blog (MIT License; see THIRD_PARTY_NOTICES.md).
+    Usage: {% from "partials/icon.njk" import icon %}{{ icon("home", "nav-icon") }}
+    An unknown name renders `fallback` instead (default: nothing). A glyph's
+    optional `fill` path is drawn filled. -#}
+
+{#- Line drawings on a 24-unit canvas. -#}
+{%- set glyphs = {
+  home: {
+    viewBox: "0 0 24 24",
+    d: "M3.5 11 12 4l8.5 7 M5.5 9.5v10h13v-10 M10 19.5v-5h4v5"
+  },
+  book: {
+    viewBox: "0 0 24 24",
+    d: "M12 6.5C9.5 5 6.5 4.8 3.5 5.5v13c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-13c-3-.7-6-.5-8.5 1z M12 6.5v13"
+  },
+  info: {
+    viewBox: "0 0 24 24",
+    d: "M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z M12 11v5.5 M12 7.75v.01"
+  },
+  copyright: {
+    viewBox: "0 0 24 24",
+    d: "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20z M14.7 9.3a3.8 3.8 0 1 0 0 5.4"
+  },
+  credit: {
+    viewBox: "0 0 24 24",
+    d: "M7.5 6 2 12l5.5 6 M16.5 6l5.5 6-5.5 6 M14 4l-4 16"
+  },
+  contrast: {
+    viewBox: "0 0 24 24",
+    d: "M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z",
+    fill: "M12 3.5a8.5 8.5 0 0 0 0 17z"
+  }
+} -%}
+
+{%- macro icon(name, class = "", fallback = "") -%}
+{%- set glyph = glyphs[name] or glyphs[fallback] -%}
+{%- if glyph -%}
+<svg{% if class %} class="{{ class }}"{% endif %} viewBox="{{ glyph.viewBox }}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{% if glyph.fill %}<path d="{{ glyph.fill }}" fill="currentColor" stroke="none"/>{% endif %}<path d="{{ glyph.d }}"/></svg>
+{%- endif -%}
+{%- endmacro -%}

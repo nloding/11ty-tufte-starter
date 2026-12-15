@@ -1,0 +1,48 @@
+---js
+// The Atom feed: the 20 newest posts, full content. Written only when
+// `site.url` or `SITE_URL` is set; `siteOrigin` validates them.
+const eleventyExcludeFromCollections = true;
+const eleventyComputed = {
+  permalink: (data) => (data.siteUrlFromEnv || data.site.url ? "/feed.xml" : false),
+};
+---
+{#- Eleventy renders a template even when its permalink is false. -#}
+{%- set origin = site.url | siteOrigin -%}
+{%- if origin -%}
+{%- set homeUrl = origin | addPathPrefixToFullUrl -%}
+{%- set posts = collections.posts | head(20) -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang }}">
+<title>{{ site.title }}</title>
+{%- if site.description %}
+<subtitle>{{ site.description }}</subtitle>
+{%- endif %}
+<link href="{{ page.url | htmlBaseUrl(origin) }}" rel="self" type="application/atom+xml"/>
+<link href="{{ homeUrl }}" rel="alternate" type="text/html"/>
+<id>{{ homeUrl }}</id>
+<updated>{{ posts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+<author>
+<name>{{ site.author.name or site.title }}</name>
+{%- if site.author.email %}
+<email>{{ site.author.email }}</email>
+{%- endif %}
+</author>
+{%- for post in posts %}
+{%- set postUrl = post.url | htmlBaseUrl(origin) %}
+<entry>
+<title>{{ post.data.title }}</title>
+<link href="{{ postUrl }}" rel="alternate" type="text/html"/>
+<id>{{ postUrl }}</id>
+<published>{{ post.date | dateToRfc3339 }}</published>
+<updated>{{ post.date | dateToRfc3339 }}</updated>
+{%- if post.data.description %}
+<summary>{{ post.data.description }}</summary>
+{%- endif %}
+{%- for name in post.data.categories %}
+<category term="{{ name }}"/>
+{%- endfor %}
+<content type="html">{{ post.content | stripNoteToggles | renderTransforms(post.data.page, origin) }}</content>
+</entry>
+{%- endfor %}
+</feed>
+{%- endif %}

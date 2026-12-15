@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+_site/
+.cache/
+
+# Environment
+.env
+.env.local
+
+# OS files
+.DS_Store
